@@ -117,6 +117,15 @@ erDiagram
 - **Icons**: [Lucide React](https://lucide.dev/)
 - **Database & ORM**: [Prisma ORM](https://www.prisma.io/) with local **SQLite** (`prisma/dev.db`)
 
+## 🗃️ Why Are There Two Schemas?
+
+These files describe two separate database designs:
+
+- [`prisma/schema.prisma`](./prisma/schema.prisma) is the schema used by the current app. It defines the SQLite database managed by Prisma, and the setup commands below apply it to `prisma/dev.db`.
+- [`supabase_schema.sql`](./supabase_schema.sql) is a separate schema for Supabase, which uses PostgreSQL. It describes a different design and is not connected to the current app.
+
+They are not duplicates or interchangeable: the table names, columns, and ID types differ, and changes to one file are not synchronized to the other. For the app as it currently runs, use the Prisma schema; only run the Supabase SQL when setting up that separate Supabase database.
+
 ---
 
 ## ⚡ Getting Started
